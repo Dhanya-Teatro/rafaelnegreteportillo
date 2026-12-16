@@ -86,7 +86,7 @@
               <div style="position:absolute;inset:-12px;border:1px solid oklch(0.8 0.12 82 / .55);pointer-events:none"></div>
             </div>
           </header>
-          <section style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
+          <section id="acto-poiesis" style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
             <span style="font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:oklch(0.56 0.11 75)">Acto primero</span>
             <span style="font-family:'EB Garamond',serif;font-style:italic;font-size:92px;line-height:1;color:#25313D">ποίησις</span>
             <span style="display:flex;align-items:center;gap:14px"><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#25313D">Poíesis</span><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span></span>
@@ -116,7 +116,7 @@
                 </div></sc-for></div>
               <button onClick="{{ openDir }}" style="all:unset;cursor:pointer;justify-self:start;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:oklch(0.8 0.12 82)" style-hover="color:#FAF9F6"><span>Todas las puestas en escena · {{ nDir }}</span><span style="width:34px;height:1px;background:currentColor"></span></button>
             </div></section>
-          <section style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
+          <section id="acto-agora" style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
             <span style="font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:oklch(0.56 0.11 75)">Acto segundo</span>
             <span style="font-family:'EB Garamond',serif;font-style:italic;font-size:92px;line-height:1;color:#25313D">ἀγορά</span>
             <span style="display:flex;align-items:center;gap:14px"><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#25313D">Ágora</span><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span></span>
@@ -210,7 +210,7 @@
             </sc-for>
           </div>
         </section>
-          <section style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
+          <section id="acto-episteme" style="display:grid;justify-items:center;gap:14px;text-align:center;padding:84px 64px 80px;background:#E5E9ED">
             <span style="font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:oklch(0.56 0.11 75)">Acto tercero</span>
             <span style="font-family:'EB Garamond',serif;font-style:italic;font-size:92px;line-height:1;color:#25313D">ἐπιστήμη</span>
             <span style="display:flex;align-items:center;gap:14px"><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#25313D">Episteme</span><span style="width:36px;height:1px;background:oklch(0.56 0.11 75)"></span></span>
@@ -569,8 +569,22 @@ class Component extends DCLogic {
       else if (this.state.com && e.key === 'Escape') this.setState({ com: false });
     };
     window.addEventListener('keydown', this.onKey11);
+    this.goHash11 = () => {
+      const id = decodeURIComponent((location.hash || '').slice(1));
+      if (!/^(s11|acto)-[a-z]+$/.test(id)) return;
+      let n = 0;
+      const jump = () => {
+        const m = this.main11, el = m && m.querySelector('#' + id);
+        if (!m || !el) { if (n++ < 50) setTimeout(jump, 100); return; }
+        if (m.scrollHeight > m.clientHeight + 10) m.scrollTo({ top: el.offsetTop });
+        else { const bar = document.querySelector('[data-rnp=bar]'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) }); }
+      };
+      jump(); setTimeout(() => { jump(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }, 700);
+    };
+    setTimeout(this.goHash11, 30);
+    window.addEventListener('hashchange', this.goHash11);
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey11); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey11); window.removeEventListener('hashchange', this.goHash11); }
   rnpVals() {
     const W = WORKS11, by = {}; W.forEach(w => { by[w.id] = w; });
     const GR = [['sala', 'Teatro de sala', 'I'], ['breve', 'Teatro breve', 'II'], ['np', 'Nuevos públicos', 'III']];

@@ -36,11 +36,11 @@ h1,p{text-wrap:balance}
 </head>
 <body>
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:22px clamp(20px,5vw,64px);background:#25313D;color:#FAF9F6">
-<a href="/" style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#FAF9F6"><span class="r">R</span>afael Neg<span class="r">r</span>ete-Po<span class="r">r</span>tillo</a>
+<a data-home href="/" style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#FAF9F6"><span class="r">R</span>afael Neg<span class="r">r</span>ete-Po<span class="r">r</span>tillo</a>
 <nav class="actos" aria-label="Actos">
-<a href="/#s11-tra"><em>Poíesis</em></a><span class="sep" aria-hidden="true">·</span>
-<a href="/#s11-prem"><em>Ágora</em></a><span class="sep" aria-hidden="true">·</span>
-<a href="/#s11-inv"><em>Episteme</em></a>
+<a data-act="acto-poiesis" href="/#acto-poiesis"><em>Poíesis</em></a><span class="sep" aria-hidden="true">·</span>
+<a data-act="acto-agora" href="/#acto-agora"><em>Ágora</em></a><span class="sep" aria-hidden="true">·</span>
+<a data-act="acto-episteme" href="/#acto-episteme"><em>Episteme</em></a>
 </nav>
 </header>
 <main style="flex:1;display:grid;place-items:center;padding:clamp(48px,9vh,96px) clamp(20px,5vw,48px) clamp(64px,11vh,112px);text-align:center">
@@ -48,9 +48,21 @@ h1,p{text-wrap:balance}
 <img src="/assets/rnp/escena-404.webp" alt="404: la máscara de la comedia, una corona de laurel y la máscara de la tragedia" width="760" height="311" style="display:block;width:min(100%,460px);height:auto;margin:0 auto clamp(36px,6vh,56px)">
 <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.005em">La página que buscas no está en el libreto</h1>
 <p style="margin:22px auto 0;max-width:740px;font-size:clamp(14px,1.6vw,16px);line-height:1.75;color:#536B80">Esta escena ha abandonado el escenario<br>(o quizás llegó tarde al ensayo, no se sabía el texto, no trajo una propuesta de personaje…<br>y la hemos echado)</p>
-<a class="volver" href="/">Volver al inicio</a>
+<a class="volver" data-home href="/">Volver al inicio</a>
 </div>
 </main>
 <footer style="padding:36px clamp(20px,5vw,64px);background:#1D2731;color:#E5E9ED;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px"><span class="r">In parvis, infinitum.</span></footer>
+<script>
+(function(){
+  var L='';
+  var m=location.pathname.match(/^\/(en|it)(\/|$)/); if(m) L=m[1];
+  if(!L){ try{ var r=new URL(document.referrer); if(r.host===location.host){ var n=r.pathname.match(/^\/(en|it)(\/|$)/); if(n) L=n[1]; } }catch(e){} }
+  if(!L){ var langs=navigator.languages||[navigator.language||'']; for(var i=0;i<langs.length;i++){ var c=(langs[i]||'').slice(0,2).toLowerCase(); if(c==='es') break; if(c==='en'||c==='it'){ L=c; break; } } }
+  if(!L) return;
+  var base='/'+L+'/';
+  document.querySelectorAll('[data-home]').forEach(function(a){ a.setAttribute('href',base); });
+  document.querySelectorAll('[data-act]').forEach(function(a){ a.setAttribute('href',base+'#'+a.getAttribute('data-act')); });
+})();
+</script>
 </body>
 </html>
